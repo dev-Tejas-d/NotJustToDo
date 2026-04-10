@@ -2,6 +2,7 @@ import UserRepository from "./user.repository.js";
 import catchAsync from "../../utils/catchAsync.js";
 import AppError from "../../utils/appError.js";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken"
 
 export default class UserController {
   constructor() {
@@ -53,6 +54,8 @@ export default class UserController {
 
     let result = await this.userRepo.login({ email, password });
 
+    let token = jwt.sign({userId: user._id, userRole:user.role}, process.env.JWT_KEY, {expiresIn:'1hr'})
+
     if (!result) {
       res.status(400).json({
         success: false,
@@ -64,6 +67,7 @@ export default class UserController {
       success: true,
       message: "Login successful",
       data: result,
+      token
     });
   });
 }

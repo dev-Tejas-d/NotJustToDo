@@ -11,7 +11,7 @@ export default class UserRepository{
     async registration(userData){
         let newUser = new userModel(userData);
         await newUser.save();
-        return newUser
+        return "registered successfully"
     }
 
     async login(userCred){
